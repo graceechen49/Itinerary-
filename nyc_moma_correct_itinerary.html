@@ -1,0 +1,324 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:wght@600&display=swap');
+  .iti-wrap { font-family: 'Noto Sans SC', sans-serif; padding: 1rem 0; }
+  .iti-header { text-align: center; margin-bottom: 2rem; }
+  .iti-title-en { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--color-text-primary); margin: 0 0 4px; }
+  .iti-title-zh { font-size: 18px; font-weight: 700; color: var(--color-text-secondary); margin: 0 0 10px; letter-spacing: 0.05em; }
+  .iti-meta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .iti-chip { font-size: 12px; color: var(--color-text-tertiary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 99px; padding: 4px 12px; }
+  .steps { display: flex; flex-direction: column; }
+  .step-wrap { display: flex; gap: 0; }
+  .step-line { display: flex; flex-direction: column; align-items: center; width: 48px; flex-shrink: 0; padding-top: 2px; }
+  .step-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; z-index: 1; }
+  .dot-blue  { background: #E6F1FB; color: #0C447C; border: 1.5px solid #185FA5; }
+  .dot-amber { background: #FAEEDA; color: #633806; border: 1.5px solid #BA7517; }
+  .dot-orange{ background: #FAEEDA; color: #633806; border: 2px solid #EF9F27; }
+  .dot-red   { background: #FCEBEB; color: #791F1F; border: 2px solid #E24B4A; }
+  .dot-green { background: #EAF3DE; color: #27500A; border: 1.5px solid #3B6D11; }
+  .dot-purple{ background: #EEEDFE; color: #3C3489; border: 1.5px solid #534AB7; }
+  .connector { width: 2px; flex: 1; min-height: 12px; background: var(--color-border-tertiary); }
+  .step-card { flex: 1; margin-bottom: 10px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+  .step-header { padding: 12px 14px 10px; cursor: pointer; }
+  .step-header:hover { background: var(--color-background-secondary); }
+  .step-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .step-num { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.08em; margin-bottom: 2px; }
+  .step-name-zh { font-size: 17px; font-weight: 700; color: var(--color-text-primary); margin: 0 0 2px; letter-spacing: 0.03em; }
+  .step-name-en { font-size: 12px; color: var(--color-text-secondary); margin: 0; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; font-weight: 500; margin-top: 2px; }
+  .badge-blue   { background: #E6F1FB; color: #0C447C; }
+  .badge-amber  { background: #FAEEDA; color: #633806; }
+  .badge-green  { background: #EAF3DE; color: #27500A; }
+  .badge-red    { background: #FCEBEB; color: #791F1F; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .step-body { padding: 0 14px 12px; }
+  .desc-zh { font-size: 14px; color: var(--color-text-primary); line-height: 1.85; margin: 0 0 6px; }
+  .desc-en { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 10px; font-style: italic; }
+  .show-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); margin-bottom: 8px; }
+  .sc-label { font-size: 10px; color: var(--color-text-tertiary); margin: 0 0 5px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .sc-zh { font-size: 15px; font-weight: 700; color: var(--color-text-primary); margin: 0 0 3px; line-height: 1.7; }
+  .sc-en { font-size: 11px; color: var(--color-text-secondary); margin: 0; font-style: italic; }
+  .tip-box { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; background: var(--color-background-secondary); border-left: 2px solid var(--color-border-secondary); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; margin-top: 6px; }
+  .tip-icon { font-size: 14px; flex-shrink: 0; padding-top: 2px; }
+  .tip-zh { font-size: 13px; color: var(--color-text-primary); line-height: 1.7; margin: 0; }
+  .tip-en { font-size: 11px; color: var(--color-text-secondary); margin: 2px 0 0; font-style: italic; }
+  .walk-steps { margin: 6px 0 10px 4px; }
+  .ws-row { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .ws-row:last-child { border-bottom: none; }
+  .ws-icon { color: var(--color-text-tertiary); font-size: 14px; flex-shrink: 0; padding-top: 1px; }
+  .ws-zh { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; margin: 0; }
+  .ws-en { font-size: 11px; color: var(--color-text-secondary); margin: 0; }
+  .ws-dist { font-size: 11px; color: var(--color-text-tertiary); margin-left: auto; flex-shrink: 0; padding-top: 2px; }
+  .time-badge { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 99px; padding: 2px 10px; margin-bottom: 8px; display: inline-block; }
+  .expand-hint { font-size: 11px; color: var(--color-text-tertiary); text-align: right; padding-top: 4px; }
+  .collapsed .step-body { display: none; }
+  .emergency-card { margin-top: 18px; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 1px solid var(--color-border-secondary); padding: 14px 16px; }
+  .ec-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+  .ec-zh { font-size: 15px; font-weight: 700; color: var(--color-text-primary); margin: 0 0 4px; line-height: 1.85; }
+  .ec-en { font-size: 12px; color: var(--color-text-secondary); font-style: italic; margin: 0; line-height: 1.6; }
+  .map-btn { margin-top: 14px; display: flex; justify-content: center; }
+  .map-btn a { font-size: 13px; padding: 8px 20px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); color: var(--color-text-primary); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .map-btn a:hover { background: var(--color-background-secondary); }
+</style>
+
+<div class="iti-wrap">
+  <h2 class="sr-only">Bilingual step-by-step itinerary in Mandarin and English from 485 Marin Blvd Jersey City to MoMA New York via Newport PATH and F train</h2>
+
+  <div class="iti-header">
+    <p class="iti-title-en">Journey to MoMA</p>
+    <p class="iti-title-zh">前往现代艺术博物馆</p>
+    <div class="iti-meta">
+      <span class="iti-chip">🕐 出发 11:44AM · 到达 12:27PM</span>
+      <span class="iti-chip">⏱ 全程约 43 分钟</span>
+      <span class="iti-chip">🚶 步行 + PATH + F 地铁</span>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <!-- STEP 1: Walk to Newport -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-blue"><i class="ti ti-home" aria-hidden="true"></i></div>
+        <div class="connector"></div>
+      </div>
+      <div class="step-card collapsed" id="s1">
+        <div class="step-header" onclick="tog('s1')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第一步 · Step 1</p>
+              <p class="step-name-zh">步行前往 Newport PATH 站</p>
+              <p class="step-name-en">Walk to Newport PATH station</p>
+            </div>
+            <span class="badge badge-blue">🚶 步行 12分钟</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">出发时间 11:44 AM</span>
+          <p class="desc-zh">从 <strong>485 Marin Blvd</strong> 出门，按以下步骤步行约 <strong>12 分钟 / 0.5 英里</strong>到达 <strong>Newport PATH 地铁站</strong>。</p>
+          <p class="desc-en">Leave 485 Marin Blvd and walk ~12 min / 0.5 mi to Newport PATH station.</p>
+          <div class="walk-steps">
+            <div class="ws-row"><i class="ti ti-arrow-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">沿 Marin Blvd 向南走</p><p class="ws-en">Head south on Marin Blvd</p></div><span class="ws-dist">213 ft</span></div>
+            <div class="ws-row"><i class="ti ti-corner-left-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">左转，走楼梯下去</p><p class="ws-en">Turn left · Take the stairs</p></div><span class="ws-dist">92 ft</span></div>
+            <div class="ws-row"><i class="ti ti-corner-left-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">再次左转，走楼梯</p><p class="ws-en">Turn left · Take the stairs</p></div><span class="ws-dist">0.2 mi</span></div>
+            <div class="ws-row"><i class="ti ti-corner-left-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">左转</p><p class="ws-en">Turn left</p></div><span class="ws-dist">112 ft</span></div>
+            <div class="ws-row"><i class="ti ti-corner-right-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">右转，朝 Washington Blvd 方向</p><p class="ws-en">Turn right toward Washington Blvd</p></div><span class="ws-dist">0.1 mi</span></div>
+            <div class="ws-row"><i class="ti ti-corner-left-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">左转进入 Washington Blvd</p><p class="ws-en">Turn left onto Washington Blvd</p></div><span class="ws-dist">272 ft</span></div>
+            <div class="ws-row"><i class="ti ti-corner-right-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">右转</p><p class="ws-en">Turn right</p></div><span class="ws-dist">213 ft</span></div>
+            <div class="ws-row"><i class="ti ti-door-enter ws-icon" aria-hidden="true"></i><div><p class="ws-zh">从 Washington St & Patagonia Ave 东北角入口进站</p><p class="ws-en">Enter via Washington St & Patagonia Ave NE Corner</p></div></div>
+          </div>
+          <div class="show-card">
+            <p class="sc-label">📋 给路人看 · Show to anyone nearby</p>
+            <p class="sc-zh">请问 Newport PATH 地铁站怎么走？</p>
+            <p class="sc-en">"Could you point me toward the Newport PATH station?"</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">⚠️</span>
+            <div><p class="tip-zh">路上有楼梯，请小心台阶。</p><p class="tip-en">There are stairs along the route — take care.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PATH train Newport → 23rd St -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-amber"><i class="ti ti-train" aria-hidden="true"></i></div>
+        <div class="connector"></div>
+      </div>
+      <div class="step-card collapsed" id="s2">
+        <div class="step-header" onclick="tog('s2')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第二步 · Step 2</p>
+              <p class="step-name-zh">乘坐 PATH 列车到 23rd St 站</p>
+              <p class="step-name-en">Take PATH train to 23rd St</p>
+            </div>
+            <span class="badge badge-amber">🚇 PATH · 12分钟</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">11:56 AM 上车 · 12:08 PM 到达</span>
+          <p class="desc-zh">在 <strong>Newport 站</strong> 上车，乘坐 <strong>PATH 列车，开往 33rd Street 方向</strong>。坐 <strong>4 站</strong>，在 <strong>23rd Street 站</strong> 下车。</p>
+          <p class="desc-en">Board PATH at Newport, direction 33rd Street. Ride 4 stops to 23rd Street.</p>
+          <div class="show-card">
+            <p class="sc-label">📋 给售票员/工作人员看</p>
+            <p class="sc-zh">请问去 33rd Street 方向的 PATH 列车在哪里上车？我要在 23rd Street 下车。</p>
+            <p class="sc-en">"Where do I board the PATH train toward 33rd Street? I need to get off at 23rd Street."</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div><p class="tip-zh">票价约 <strong>$2.75</strong>。站内有触摸屏自动售票机，可用现金或银行卡购票。</p><p class="tip-en">Fare ~$2.75. Buy at the touchscreen machine — cash or card accepted.</p></div>
+          </div>
+          <div class="tip-box" style="margin-top:6px;">
+            <span class="tip-icon">🔢</span>
+            <div><p class="tip-zh">经过的站（共4站）：Newport → Hoboken → Christopher St → 9th St → <strong>23rd St（下车！）</strong></p><p class="tip-en">Stops: Newport → Hoboken → Christopher St → 9th St → 23rd St (get off!)</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Walk 23rd St PATH → 23rd St F train -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-green"><i class="ti ti-walk" aria-hidden="true"></i></div>
+        <div class="connector"></div>
+      </div>
+      <div class="step-card collapsed" id="s3">
+        <div class="step-header" onclick="tog('s3')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第三步 · Step 3</p>
+              <p class="step-name-zh">步行换乘 F 线地铁</p>
+              <p class="step-name-en">Walk to 23rd St F train subway</p>
+            </div>
+            <span class="badge badge-green">🚶 步行 1分钟</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">12:08 PM</span>
+          <p class="desc-zh">从 PATH 出来后，从 <strong>23rd Street 入口</strong>进入旁边的纽约地铁站，乘坐 <strong>F 线（橙色 F）</strong>。</p>
+          <p class="desc-en">Exit the PATH station, then enter the NYC subway via the 23rd Street entrance for the F train.</p>
+          <div class="show-card">
+            <p class="sc-label">📋 给地铁工作人员看</p>
+            <p class="sc-zh">请问 F 线地铁在哪里坐？我要去 47-50 Sts-Rockefeller Center 站。</p>
+            <p class="sc-en">"Where is the F train? I need to go to 47-50 Sts-Rockefeller Center station."</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">🔍</span>
+            <div><p class="tip-zh">找橙色圆圈里有白色字母 <strong>F</strong> 的标志。这是 F 线入口。</p><p class="tip-en">Look for a sign with an orange circle and white letter F — that's the F train entrance.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: F train 23rd St → 47-50 Sts -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-red"><i class="ti ti-train" aria-hidden="true"></i></div>
+        <div class="connector"></div>
+      </div>
+      <div class="step-card collapsed" id="s4">
+        <div class="step-header" onclick="tog('s4')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第四步 · Step 4</p>
+              <p class="step-name-zh">乘 F 线到洛克菲勒中心站</p>
+              <p class="step-name-en">Take F train to Rockefeller Center</p>
+            </div>
+            <span class="badge badge-red">🚇 F线 · 5分钟</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">12:14 PM 上车 · 12:19 PM 到达</span>
+          <p class="desc-zh">乘坐 <strong>F 线，开往 Jamaica-179 St 方向</strong>（Uptown/Queens 方向）。坐 <strong>3 站</strong>，在 <strong>47-50 Sts-Rockefeller Ctr 站</strong> 下车。</p>
+          <p class="desc-en">Take the F train toward Jamaica-179 St (Uptown). Ride 3 stops to 47-50 Sts-Rockefeller Ctr.</p>
+          <div class="show-card">
+            <p class="sc-label">📋 给地铁工作人员看</p>
+            <p class="sc-zh">请确认：这是开往 Jamaica 方向的 F 线吗？我要在 47-50 Sts-Rockefeller Center 站下车。</p>
+            <p class="sc-en">"Is this the F train toward Jamaica? I need to get off at 47-50 Sts-Rockefeller Center."</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">🔢</span>
+            <div><p class="tip-zh">经过的站（共3站）：23rd St → 34th St-Herald Sq → 42nd St → <strong>47-50 Sts-Rockefeller Ctr（下车！）</strong></p><p class="tip-en">Stops: 23rd St → 34th St-Herald Sq → 42nd St → 47-50 Sts-Rockefeller Ctr (get off!)</p></div>
+          </div>
+          <div class="tip-box" style="margin-top:6px;">
+            <span class="tip-icon">💳</span>
+            <div><p class="tip-zh">地铁票价约 <strong>$2.90</strong>。需另外购买 MTA 地铁票（与 PATH 分开）。</p><p class="tip-en">NYC subway fare ~$2.90 — separate from PATH, buy an MTA ticket/MetroCard.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Walk to MoMA -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-green"><i class="ti ti-walk" aria-hidden="true"></i></div>
+        <div class="connector"></div>
+      </div>
+      <div class="step-card collapsed" id="s5">
+        <div class="step-header" onclick="tog('s5')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第五步 · Step 5</p>
+              <p class="step-name-zh">步行前往 MoMA</p>
+              <p class="step-name-en">Walk to MoMA</p>
+            </div>
+            <span class="badge badge-green">🚶 步行 8分钟</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">12:19 PM 出站</span>
+          <p class="desc-zh">从地铁出来，按以下步骤步行约 <strong>8 分钟 / 0.3 英里</strong>到达 MoMA。</p>
+          <p class="desc-en">Exit the subway and walk ~8 min / 0.3 mi to MoMA.</p>
+          <div class="walk-steps">
+            <div class="ws-row"><i class="ti ti-stairs-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">走楼梯，从 Rockefeller Plaza 出口出去</p><p class="ws-en">Take stairs · Exit via Rockefeller Plaza</p></div><span class="ws-dist">318 ft</span></div>
+            <div class="ws-row"><i class="ti ti-arrow-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">走 69 英尺</p><p class="ws-en">Walk for 69 ft</p></div><span class="ws-dist">69 ft</span></div>
+            <div class="ws-row"><i class="ti ti-arrow-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">朝 6th Ave（美洲大道）方向走</p><p class="ws-en">Head toward 6th Ave/Ave of the Americas</p></div><span class="ws-dist">49 ft</span></div>
+            <div class="ws-row"><i class="ti ti-corner-right-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">右转进入 6th Ave（美洲大道）</p><p class="ws-en">Turn right onto 6th Ave/Ave of the Americas</p></div><span class="ws-dist">0.2 mi</span></div>
+            <div class="ws-row"><i class="ti ti-corner-right-up ws-icon" aria-hidden="true"></i><div><p class="ws-zh">右转进入 W 53rd St</p><p class="ws-en">Turn right onto W 53rd St</p></div><span class="ws-dist">400 ft</span></div>
+          </div>
+          <div class="show-card">
+            <p class="sc-label">📋 给路人看</p>
+            <p class="sc-zh">请问现代艺术博物馆（MoMA）怎么走？地址是 11 West 53rd Street。</p>
+            <p class="sc-en">"Could you point me to MoMA? The address is 11 West 53rd Street."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: Arrive MoMA -->
+    <div class="step-wrap">
+      <div class="step-line">
+        <div class="step-dot dot-purple"><i class="ti ti-building" aria-hidden="true"></i></div>
+      </div>
+      <div class="step-card collapsed" id="s6">
+        <div class="step-header" onclick="tog('s6')">
+          <div class="step-top">
+            <div>
+              <p class="step-num">第六步 · Step 6</p>
+              <p class="step-name-zh">到达！现代艺术博物馆</p>
+              <p class="step-name-en">Arrived! The Museum of Modern Art</p>
+            </div>
+            <span class="badge badge-purple">🎨 目的地</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <span class="time-badge">🎉 到达时间 12:27 PM</span>
+          <p class="desc-zh">欢迎来到 <strong>MoMA（纽约现代艺术博物馆）</strong>！入口在 <strong>West 53rd Street</strong>。成人门票约 <strong>$30</strong>。前台有中文参观指南可以免费索取。</p>
+          <p class="desc-en">Welcome to MoMA! Entrance on W 53rd St. Adult ticket ~$30. Ask at the front desk for a Chinese-language visitor guide.</p>
+          <div class="show-card">
+            <p class="sc-label">📋 给博物馆员工看 · Show to MoMA staff</p>
+            <p class="sc-zh">您好！请问有中文的参观地图或导览手册吗？谢谢！</p>
+            <p class="sc-en">"Hello! Do you have a visitor map or guide in Chinese? Thank you!"</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">📞</span>
+            <div><p class="tip-zh">如有紧急情况，请拨 <strong>911</strong>，或向任何警察或工作人员出示下方的求助卡。</p><p class="tip-en">In an emergency, call 911 or show the help card below to any officer or staff member.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Emergency card -->
+  <div class="emergency-card">
+    <p class="ec-label">🆘 迷路求助卡 · Lost? Show this card to anyone</p>
+    <p class="ec-zh">您好，我是游客，不会说英语。<br>请帮助我到达：<strong>现代艺术博物馆（MoMA）</strong><br>地址：11 West 53rd Street, New York, NY 10019<br>谢谢您！</p>
+    <p class="ec-en">"Hello, I am a visitor and do not speak English. Please help me get to: The Museum of Modern Art (MoMA), 11 West 53rd Street, New York, NY 10019. Thank you!"</p>
+  </div>
+
+  <div class="map-btn">
+    <a href="https://www.google.com/maps/dir/485+Marin+Blvd,+Jersey+City,+NJ/The+Museum+of+Modern+Art,+11+W+53rd+St,+New+York,+NY+10019" target="_blank">
+      <i class="ti ti-map-2" aria-hidden="true"></i> 在 Google 地图查看路线 · Open in Google Maps
+    </a>
+  </div>
+</div>
+
+<script>
+function tog(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('collapsed');
+}
+</script>
